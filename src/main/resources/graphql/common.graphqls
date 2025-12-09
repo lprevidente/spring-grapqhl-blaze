@@ -1,0 +1,22 @@
+interface PageResponse {
+    totalElements: Int!
+    totalPages: Int!
+    hasNext: Boolean!
+    isLast: Boolean!
+}
+
+input PageRequest {
+    page: Int!
+    pageSize: Int!
+    orders: [Sort!]!
+}
+
+input Sort {
+    property: String!
+    order: Order!
+}
+
+enum Order {
+    ASC,
+    DESC
+}

@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    username: root
+    password: password
+    url: jdbc:mysql://localhost:3306/spring?allowPublicKeyRetrieval=false
+    hikari:
+      data-source-properties:
+        createDatabaseIfNotExist: true
+        useSSL: false
+        serverTimezone: UTC
+        cachePrepStmts: true
+        useServerPrepStmts: true
+        rewriteBatchedStatements: true
+        prepStmtCacheSize: 200
+        prepStmtCacheSqlLimit: 1024
+      minimum-idle: 2
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  application:
+    name: spring-graphql-blaze
+  graphql:
+    graphiql:
+      enabled: true

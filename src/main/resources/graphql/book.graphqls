@@ -1,0 +1,38 @@
+extend type Query {
+    books: [BookView!]!
+    booksPaginated(pageRequest: PageRequest!, criteria: BookCriteria): BookPage!
+    bookById(id: ID!): BookView
+}
+
+extend type Mutation {
+    createBook(input: CreateBookReq!): BookView!
+}
+
+input CreateBookReq {
+    name: String!
+    pageCount: Int!
+    authorIds: [ID!]!
+}
+
+type BookView {
+    id: ID!
+    name: String!
+    pageCount: Int!
+    authors: [AuthorView!]!
+}
+
+type BookPage implements PageResponse {
+    totalElements: Int!
+    totalPages: Int!
+    hasNext: Boolean!
+    isLast: Boolean!
+    content: [BookView!]!
+}
+
+input BookCriteria {
+    name: String
+    minPageCount: Int
+    maxPageCount: Int
+    authorId: Int
+}
+

@@ -1,0 +1,19 @@
+extend type Query {
+    authors: [AuthorView!]!
+    authorById(id: ID!): AuthorView
+}
+
+extend type Mutation {
+    createAuthor(input: CreateAuthorReq!): AuthorView!
+}
+
+input CreateAuthorReq {
+    firstName: String!
+    lastName: String!
+}
+
+type AuthorView {
+    id: ID!
+    firstName: String!
+    lastName: String!
+}

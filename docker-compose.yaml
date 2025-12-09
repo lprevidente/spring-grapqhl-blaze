@@ -1,0 +1,16 @@
+name: 'spring-graphql-blaze'
+services:
+
+  # MySQL
+  mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: spring
+      TZ: UTC
+    healthcheck:
+      test: [ "CMD", "mysqladmin" ,"ping", "-h", "localhost" ]
+      timeout: 3s
+      retries: 10
+    ports:
+      - "3306:3306"
